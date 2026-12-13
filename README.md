@@ -1,6 +1,6 @@
 # The Eye Cannot See Itself
 
-A philosophical short story in nine chapters, about 7,000 words.
+A philosophical short story in nine chapters, about 6,600 words.
 
 A surveillance state called the Concordance hands every citizen their whole life in a grey envelope at sixteen and teaches them one sentence before their own names: *You are seen, therefore you are.* Four saboteurs meet in the only room the state cannot watch, which is inside its own machinery, and set out to end it with a proof, a shield, eleven thousand stolen files and a bomb.
 
