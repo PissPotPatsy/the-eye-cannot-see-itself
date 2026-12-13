@@ -18,7 +18,8 @@ function cup(P,x,y,s,steam){s=s||1;P.ell(x,y+2*s,24*s,7*s,[40,10,70],{bs:4,out:.
 function table(P,x0,x1,y,fy,col){col=col||[26,24,28];P.rect(x0+18,y+14,14,fy-y-14,[col[0],col[1],col[2]*.7],{bs:6,out:.4});P.rect(x1-32,y+14,14,fy-y-14,[col[0],col[1],col[2]*.7],{bs:6,out:.4});P.rect(x0,y,x1-x0,18,col,{bs:8,out:.6,dir:0,sp:.2})}
 function door(P,x,y,w,h,col,o){o=o||{};P.rect(x-12,y-12,w+24,h+12,[col[0],col[1],col[2]*.6],{bs:10,out:.5});if(o.open){P.rect(x,y,w,h,o.inside||[30,30,8],{bs:12,dir:1.5,unlit:o.glow?1:0});P.blob([[x,y],[x+w*.34,y+h*.04],[x+w*.34,y+h*1.03],[x,y+h]],col,{bs:11,out:.6,dir:1.5})}
   else{P.rect(x,y,w,h,col,{bs:12,out:.6,dir:1.5,sp:.3});P.rect(x+w*.14,y+h*.07,w*.72,h*.36,[col[0],col[1],col[2]*.88],{bs:9,out:.3});P.rect(x+w*.14,y+h*.52,w*.72,h*.4,[col[0],col[1],col[2]*.88],{bs:9,out:.3});P.ell(x+w*.86,y+h*.5,6,6,[40,40,50],{flat:1,out:.7})}}
-function pendant(P,x,y,o){o=o||{};P.line(x,-260,x,y-34,{w:2.4,a:.85});P.blob([[x-46,y],[x-26,y-34],[x+26,y-34],[x+46,y]],[150,18,30],{bs:7,out:.6});if(!o.off){P.ell(x,y+3,20,9,[44,80,82],{flat:1,unlit:1});P.glow(x,y+10,170,o.col||[40,80,60],.5);P.cone(x,y,x-(o.sp||330),x+(o.sp||330),y+(o.len||520),o.col||[40,70,58],o.a||.13);P.addFx('lamp',x,y+10,{r:150})}eyeLight(P,x,y-40,.9,o.lat)}
+function clock(P,x,y,r,hm,o){o=o||{};P.ell(x,y,r,r,o.face||[44,14,80],{bs:6,out:.8,unlit:o.unlit?1:0,pn:12});const q=String(hm||'8:40').split(':'),ha=((+q[0]%12)+ +q[1]/60)/12*TAU-TAU/4,ma=+q[1]/60*TAU-TAU/4;for(let i=0;i<12;i++){const a=i/12*TAU;P.line(x+Math.cos(a)*r*.82,y+Math.sin(a)*r*.82,x+Math.cos(a)*r*.93,y+Math.sin(a)*r*.93,{w:1.4,a:.6,p:1})}P.line(x,y,x+Math.cos(ha)*r*.5,y+Math.sin(ha)*r*.5,{w:3.4,a:.95});P.line(x,y,x+Math.cos(ma)*r*.76,y+Math.sin(ma)*r*.76,{w:2.2,a:.95})}
+function pendant(P,x,y,o){o=o||{};P.line(x,-260,x,y-34,{w:2.4,a:.85});P.blob([[x-46,y],[x-26,y-34],[x+26,y-34],[x+46,y]],[150,18,30],{bs:7,out:.6});if(!o.off){P.ell(x,y+3,20,9,[44,80,82],{flat:1,unlit:1});P.glow(x,y+10,170,o.col||[40,80,60],.5);P.cone(x,y,x-(o.sp||330),x+(o.sp||330),y+(o.len||520),o.col||[40,70,58],o.a||.13);if(o.fy)P.pool(x,o.fy,(o.sp||330)*1.15,62,o.col||[40,70,58],.2);P.addFx('lamp',x,y+10,{r:150})}eyeLight(P,x,y-40,.9,o.lat)}
 /* ---------- Unit 4-119: the kettle, the table, the lamp ---------- */
 SETS.kitchen={cams:{w:[800,455,1],two:[775,440,1.55],table:[775,520,2.5],kettle:[1290,440,2.7],counter:[1230,400,1.75],lamp:[775,150,2.5],door:[200,430,1.9],win:[470,310,2.3],tin:[745,505,3.6],books:[800,500,3.4],hid:[1350,445,3.8],low:[775,600,1.5]},
   marks:{L:[600,722,430,1,'sit'],R:[950,722,430,-1,'sit'],D:[215,708,425,1],K:[1175,722,430,1],M:[420,716,425,1]},
@@ -32,7 +33,8 @@ SETS.kitchen={cams:{w:[800,455,1],two:[775,440,1.55],table:[775,520,2.5],kettle:
     P.rect(1090,322,400,13,[30,16,24],{bs:6,out:.6});[[1110,52,[205,20,36]],[1160,70,[28,35,40]],[1420,60,[150,14,40]],[1458,44,[10,30,36]]].forEach(a=>P.rect(a[0],322-a[1],30,a[1],a[2],{bs:6,out:.5}));
     if(o.hid||o.hid2)P.blob([[1336,414],[1362,410],[1368,486],[1342,488]],[36,28,56],{bs:5,out:.6});
     kettle(P,1290,476,1,o.steam);
-    pendant(P,775,150,{off,lat:o.lat==null?undefined:+o.lat});
+    clock(P,985,236,32,o.clock);P.blob([[630,252],[652,236],[676,252],[678,300],[654,314],[628,298]],[30,22,22],{sm:1,bs:5,out:.6});P.ell(653,274,15,20,[36,18,58],{bs:4});P.ell(653,268,6,7,[26,24,44],{flat:1});P.blob([[642,290],[653,278],[664,290],[660,294],[646,294]],[212,10,30],{flat:1,sm:1});
+    pendant(P,775,150,{off,fy:735,lat:o.lat==null?undefined:+o.lat});
     if(sits('L')||o.chairs)chair(P,575,722,430,1);if(sits('R')||o.chairs)chair(P,975,722,430,-1);
     place('D','M','K','L','R');
     table(P,650,900,535,722);

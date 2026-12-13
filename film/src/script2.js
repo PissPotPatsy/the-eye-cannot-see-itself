@@ -28,7 +28,7 @@ N(`It was kept on your own machine and nowhere else.`,'screen m=local');
 N(`The Aegis had no network in it, no account, no way to report to anyone.`,'screen m=local c=in');
 N(`Ilse had one rule and had built the whole thing around it: the content of a defence can travel, and the record of a weakness never does.`,'screen m=text',{title:'THE ONE RULE',lines:['The content of a defence can travel.','The record of a weakness never does.'],lh:90});
 N(`Even the key each copy made for its owner could sign a statement but could never be read out, not by the Bureau and not by the owner either.`,'screen m=key');
-N(`Tobin laughed for most of a minute when she explained that.`,'vault c=@T,2.5 T=tobin:sit:laugh');
+N(`Tobin laughed for most of a minute when she explained that.`,'vault c=@T,2.5 T=tobin:sit:laugh',{sfx:'laugh'});
 D('Tobin',`"A thing that can act and can't be extracted," he said.`,'vault c=790,470,1.8 T=tobin:sit:laugh N=me:sit');
 D('Tobin',`"She's built the Englishman in bronze."`,'vault c=all I=ilse:type:half N=me:sit T=tobin:sit:laugh M=maro:armsX');
 N(`What stopped me was smaller.`,'vault c=@I,2.2 I=me:type:n');
@@ -110,7 +110,7 @@ N(`The Memory Vault kept bringing her old mistakes back, three days later, then 
 N(`One morning her dispatcher told the crew that anyone who did not report a deviant was protecting one.`,'depot D=guard:point C1=cit2 C2=cit4 C3=cit31 C4=cit6');
 N(`I heard her say "false choice" out loud before she could stop herself.`,'depot c=@C3,2.9 C3=cit31:stand:n C2=cit4 C4=cit6',{more:['screen m=arg']});
 N(`Nobody in the depot spoke for four seconds.`,'depot c=crew D=guard:stand:grim C1=cit2 C2=cit4 C3=cit31 C4=cit6');
-N(`Then somebody laughed.`,'depot c=@C2,2.6 C1=cit2 C2=cit4:stand:laugh C3=cit31:stand:half');
+N(`Then somebody laughed.`,'depot c=@C2,2.6 C1=cit2 C2=cit4:stand:laugh C3=cit31:stand:half',{sfx:'laugh'});
 N(`A boy of eleven in 4-207 learned the four moves the Aegis teaches for any claim: stop, look into the source, find better coverage, trace it to its origin.`,'home v=4 A=child:sit Ah=.72 frame',{more:[['screen m=text',{title:'FOUR MOVES',lines:['Stop.','Look into the source.','Find better coverage.','Trace it to its origin.'],lh:76}]]});
 N(`He tried them on the only document in the house.`,'home v=4 frame c=615,285,2.7');
 D('The boy',`"Who writes the Forecast?" he asked his mother.`,'home v=4 frame K=child:up B=cit35 c=two');

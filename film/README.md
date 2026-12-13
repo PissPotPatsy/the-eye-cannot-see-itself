@@ -15,10 +15,14 @@ It also plays online at <https://pisspotpatsy.github.io/the-eye-cannot-see-itsel
 - Space pauses. Left and right arrows step one line.
 - Click the middle of the frame to pause, the edges to step.
 - The bar underneath jumps by chapter, changes the pace, and turns the sound off.
+- F goes full screen. M mutes.
+- Sound starts when you press Begin. If you hear nothing, check the tab or page is not muted.
 
 ## How it is made
 
 Nothing here is a stored image. Each shot is painted in the browser when its line comes up, from brush strokes and ink lines on a canvas, then given a slow camera move and live light.
+
+Nothing is a stored sound either. Each place has its own air (the kettle, the vault's fans and relays, wind on the platform), the Lattice hums wherever a green light is watching and stops at 9:04, and the tune sung on the platform returns in Tobin's kitchen theme and at the end.
 
 | File | What it holds |
 |---|---|
@@ -28,7 +32,8 @@ Nothing here is a stored image. Each shot is painted in the browser when its lin
 | `src/vig1.js` | Inserts: Forecasts, files, books, the envelope, the sliver, hands |
 | `src/vig2.js` | Plates: the Nietzsche and Watts passages drawn as engravings |
 | `src/script1.js` `script2.js` `script3.js` | The storyboard: one entry per line of the story, each naming its shot |
-| `src/player.js` | The projector: transitions, camera drift, captions, controls, the generated score |
+| `src/sound.js` | The sound: room tone for each location, scene effects, the Lattice hum, and a composed score, all synthesised in the browser |
+| `src/player.js` | The projector: transitions, camera drift, film grain, captions, controls |
 | `src/index.tmpl.html` | The page shell and styles |
 
 A storyboard entry is the line of text plus a shot string, for example:
