@@ -10,7 +10,7 @@
 
 Open `index.html` in a browser, straight from a downloaded or cloned copy of the repo. It is one self-contained file with no build step and no server. It loads four typefaces from Google Fonts and falls back to system fonts offline.
 
-With GitHub Pages turned on for the repo, the same file plays from the site's address; the `index.html` at the repo root sends visitors here.
+It also plays online at <https://pisspotpatsy.github.io/the-eye-cannot-see-itself/>. A workflow publishes it there each time `main` changes, and the `index.html` at the repo root sends visitors to this folder.
 
 - Space pauses. Left and right arrows step one line.
 - Click the middle of the frame to pause, the edges to step.
