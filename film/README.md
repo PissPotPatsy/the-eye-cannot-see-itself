@@ -1,0 +1,47 @@
+# The film
+
+*The Eye Cannot See Itself* as a visual novel that plays like a film. Every line of the story appears on screen over its own painted shot: 566 lines, 638 shots, nine chapters, about 55 minutes at normal pace.
+
+![Six shots from the film](preview/first-paintings.jpg)
+
+![The laugh, chapter II](preview/the-laugh.gif)
+
+## Watch it
+
+Open `index.html` in a browser. It is one self-contained file with no build step and no server. It loads four typefaces from Google Fonts and falls back to system fonts offline.
+
+- Space pauses. Left and right arrows step one line.
+- Click the middle of the frame to pause, the edges to step.
+- The bar underneath jumps by chapter, changes the pace, and turns the sound off.
+
+## How it is made
+
+Nothing here is a stored image. Each shot is painted in the browser when its line comes up, from brush strokes and ink lines on a canvas, then given a slow camera move and live light.
+
+| File | What it holds |
+|---|---|
+| `src/paint.js` | The paint engine: brush-stroke fills that take the scene's light, ink outlines, glows, paper grain |
+| `src/cast.js` | The cast as jointed figures with poses and expressions; faces gain detail as the camera closes in |
+| `src/sets1.js` `sets2.js` `sets3.js` | Locations: Unit 4-119, the booth, the relay vault, the platform, the cell and the rest |
+| `src/vig1.js` | Inserts: Forecasts, files, books, the envelope, the sliver, hands |
+| `src/vig2.js` | Plates: the Nietzsche and Watts passages drawn as engravings |
+| `src/script1.js` `script2.js` `script3.js` | The storyboard: one entry per line of the story, each naming its shot |
+| `src/player.js` | The projector: transitions, camera drift, captions, controls, the generated score |
+| `src/index.tmpl.html` | The page shell and styles |
+
+A storyboard entry is the line of text plus a shot string, for example:
+
+```js
+N(`Then he laughed.`, 'kitchen c=@R,3.3 R=tobin:sit:laugh');
+```
+
+`kitchen` is the set, `R=tobin:sit:laugh` seats Tobin at the right-hand mark, laughing, and `c=@R,3.3` puts the camera on his face at 3.3× zoom. `N` is narration, `D` is dialogue with a name plate, `Q` is a quotation. A `more:[...]` list gives one line several shots.
+
+## Build and check
+
+```
+node build.js        # joins src/ into index.html
+node check-text.js   # confirms the captions match ../the-eye-cannot-see-itself.md word for word
+```
+
+If the story text changes, edit the matching lines in `src/script*.js`, then run both commands. `check-text.js` prints the first place the film and the story disagree.

@@ -6,6 +6,8 @@ A surveillance state called the Concordance hands every citizen their whole life
 
 **Read it:** [the-eye-cannot-see-itself.md](the-eye-cannot-see-itself.md)
 
+**Watch it:** [film/](film/) holds the story as a visual novel that plays like a film, with every line over its own painted shot. Open `film/index.html` in a browser.
+
 ## Chapters
 
 | # | Chapter | What happens |

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Eye Cannot See Itself</title>
+<meta name="claude:search" content="A visual novel that plays like a film: the story The Eye Cannot See Itself told line by line, each line over its own painted scene drawn in the browser. Press Begin to watch nine chapters with captions, a moving camera, breathing lamps and a quiet score; pause, step through lines, or jump by chapter. Dark painted look with green lamp lights and bronze lettering. Also a motion comic or kinetic illustrated story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* One dark world: a film frame on near-black, captions set in an old book face, controls typed like Bureau forms. */
+:root{color-scheme:dark;--ink:#070b0a;--panel:#0e1513;--paper:#ebe3cf;--mute:#86928b;--lattice:#63d492;--bronze:#bd9050;--red:#c9604a;
+  --book:"IM Fell English","Iowan Old Style",Georgia,serif;--form:"Special Elite","Courier New",monospace;--cut:"Cinzel",Georgia,serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--paper);font-family:var(--book);overflow:hidden}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lattice);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+#app{height:100%;display:flex;flex-direction:column;background:var(--ink)}
+#wrap{flex:1;min-height:0;position:relative;container-type:size;display:grid;place-items:center}
+#screen{position:relative;width:min(100cqw,calc(100cqh * 16 / 9))}
+#stage{position:relative;aspect-ratio:16/9;width:100%;background:#000;cursor:pointer;overflow:hidden}
+#film{display:block;width:100%;height:100%}
+#chap,#count{position:absolute;top:0;padding:14px 18px;font:400 12px/1 var(--form);letter-spacing:.16em;text-transform:uppercase;color:var(--paper);opacity:.62;text-shadow:0 1px 3px #000;pointer-events:none}
+#chap{left:0}#count{right:0;font-variant-numeric:tabular-nums}
+body:not(.started) #chap,body:not(.started) #count{display:none}
+#cap{position:absolute;left:0;right:0;bottom:0;padding:9% 7% 3.2%;background:linear-gradient(to top,rgba(4,7,6,.94),rgba(4,7,6,.72) 46%,rgba(4,7,6,0));pointer-events:none}
+#who{display:inline-block;font:700 clamp(10px,1.25cqw,15px)/1 var(--cut);letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);margin-bottom:.7em;padding-bottom:.45em;border-bottom:1px solid rgba(189,144,80,.5)}
+#line{margin:0;max-width:62ch;font-size:clamp(15px,2.15cqw,31px);line-height:1.34;text-wrap:pretty;text-shadow:0 1px 2px #000}
+#line em{font-style:italic;color:#f4ecd6}#line strong{font-weight:400;font-family:var(--cut);letter-spacing:.06em;color:var(--lattice)}
+.k-q #line{font-style:italic;padding-left:.9em;border-left:2px solid var(--bronze);color:#f1e7cc}
+.k-d #line{color:#f6efdc}
+@media (prefers-reduced-motion:no-preference){#line span{opacity:0;animation:word .42s ease-out forwards}}
+@keyframes word{from{opacity:0;transform:translateY(.18em)}to{opacity:1;transform:none}}
+@media (max-aspect-ratio:1/1){#wrap{place-items:start center}#cap{position:static;background:none;padding:18px 18px 8px;min-height:11.5em}#line{font-size:clamp(16px,4.6cqw,24px)}#who{font-size:11px}}
+</style>
+<main id="wrap">
+  <div id="screen">
+    <div id="stage" aria-label="Film frame. Click the middle to pause, the edges to step.">
+      <canvas id="film"></canvas>
+      <span id="chap"></span><span id="count"></span>
+    </div>
+    <div id="cap" hidden aria-live="polite"><span id="who" hidden></span><p id="line"></p></div>
+  </div>
+
+<style>
+#title,#endp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:14px;padding:0 20px 26px;text-align:center;overflow:auto}
+#title[hidden],#endp[hidden]{display:none}
+#title{background:linear-gradient(to top,rgba(4,7,6,.9) 0,rgba(4,7,6,.55) 34%,rgba(4,7,6,0) 60%)}
+.go{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{font:400 15px/1 var(--form);letter-spacing:.14em;text-transform:uppercase;padding:14px 22px 12px;background:transparent;border:1px solid var(--bronze);color:var(--paper);cursor:pointer;border-radius:2px}
+.btn.primary{background:var(--bronze);color:#120d05;border-color:var(--bronze)}
+.btn:hover{background:rgba(189,144,80,.22)}.btn.primary:hover{background:#d0a563}
+#chlist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;max-width:860px}
+#chlist button{background:none;border:0;padding:6px 8px;cursor:pointer;font:italic 400 15px/1.1 var(--book);color:var(--paper);opacity:.78;border-bottom:1px solid transparent}
+#chlist button:hover{opacity:1;border-bottom-color:var(--lattice)}
+#chlist b{font:500 11px/1 var(--cut);letter-spacing:.12em;color:var(--bronze);margin-right:.5em;font-style:normal}
+.hint{font:400 11px/1.5 var(--form);letter-spacing:.1em;color:var(--mute);margin:0;text-transform:uppercase}
+#endp{background:rgba(4,7,6,.93);justify-content:center;text-align:left;align-items:center}
+#endp div{max-width:64ch;font-size:clamp(14px,1.7cqw,18px);line-height:1.5}
+#endp h2{font:500 clamp(18px,2.4cqw,26px)/1.2 var(--cut);letter-spacing:.1em;color:var(--bronze);margin:0 0 .6em;text-wrap:balance}
+#endp p{margin:0 0 .9em}#endp a{color:var(--lattice)}
+</style>
+  <section id="title">
+    <h1 class="vh">The Eye Cannot See Itself</h1>
+    <div class="go"><button class="btn primary" id="begin" type="button">Begin the film</button><button class="btn" id="resume" type="button" hidden>Continue</button></div>
+    <ul id="chlist" aria-label="Chapters"></ul>
+    <p class="hint">Every line has its own painted shot · space pauses · arrows step · sound is on</p>
+  </section>
+  <section id="endp" hidden>
+    <div>
+      <h2>Notes on the quotations and the Aegis</h2>
+      <p>Every passage set off or italicised as the German's is Nietzsche's text word for word, in the public-domain English translations: <a href="https://www.gutenberg.org/ebooks/1998"><em>Thus Spake Zarathustra</em></a> and <a href="https://www.gutenberg.org/ebooks/52881"><em>The Joyful Wisdom</em></a> (Thomas Common), <a href="https://www.gutenberg.org/ebooks/4363"><em>Beyond Good and Evil</em></a> (Helen Zimmern), and <a href="https://www.gutenberg.org/ebooks/52190"><em>Ecce Homo</em></a> and <a href="https://www.gutenberg.org/ebooks/52263"><em>The Twilight of the Idols</em></a> (Anthony M. Ludovici).</p>
+      <p>Alan Watts's books are still in copyright, so he is quoted in two short lines only. The running-water line is from <em>The Wisdom of Insecurity</em> (1951). The line about biting your own teeth is widely attributed to him; the work it first appeared in is unconfirmed.</p>
+      <p>The Aegis is a real program. <a href="https://github.com/dribblejerp-KlunkDunker/Sovereign-Aegis">SOVEREIGN // AEGIS</a> is an offline-first training suite for detecting manipulation and verifying claims. Its four pillars, the Fallacy Gauntlet, the Memory Vault, VERDAD, the spectrogram forensics, the wargame, the device-only attempt log, the keys that cannot be read out, and the rule that a missing measurement is reported as missing all appear here as the project documents them. The memory slivers, the Bureau's counterfeit copies and the <em>After the Dark</em> lesson are invented for the story.</p>
+      <div class="go" style="justify-content:flex-start"><button class="btn primary" id="again" type="button">Watch again</button></div>
+    </div>
+  </section>
+</main>
+
+<style>
+#bar{flex:none;background:var(--panel);border-top:1px solid #1c2623}
+#bar-track{position:relative;height:14px;cursor:pointer;background:#131c19}
+#prog{position:absolute;inset:5px 0;background:var(--lattice);transform-origin:left;transform:scaleX(0);opacity:.85}
+#bar-track i{position:absolute;top:2px;bottom:2px;width:1px;background:var(--bronze);opacity:.8}
+#ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px 10px}
+#ctl button,#ctl select{font:400 12px/1 var(--form);letter-spacing:.1em;text-transform:uppercase;background:#0a100e;border:1px solid #26332f;color:var(--paper);padding:9px 11px 7px;border-radius:2px;cursor:pointer}
+#ctl button:hover,#ctl select:hover{border-color:var(--bronze)}
+#ctl #play{min-width:6.2em;border-color:var(--bronze);color:var(--bronze)}
+#ctl .sp{flex:1}
+#ctl label{font:400 11px/1 var(--form);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:6px}
+@media (max-width:560px){#ctl label span{display:none}#ctl button,#ctl select{padding:9px 8px 7px;letter-spacing:.04em}}
+</style>
+<footer id="bar">
+  <div id="bar-track" role="presentation"><div id="prog"></div></div>
+  <div id="ctl">
+    <button id="back" type="button">Back</button><button id="play" type="button" aria-pressed="false">Play</button><button id="next" type="button">Next</button>
+    <label><span>Chapter</span><select id="chsel"><option value="0">Title</option></select></label>
+    <span class="sp"></span>
+    <label><span>Pace</span><select id="speed"><option value="0.75">Slow</option><option value="1" selected>Normal</option><option value="1.35">Quick</option><option value="1.8">Fast</option></select></label>
+    <button id="snd" type="button" aria-pressed="true">Sound on</button><button id="full" type="button">Full screen</button>
+  </div>
+</footer>
+</div>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>
