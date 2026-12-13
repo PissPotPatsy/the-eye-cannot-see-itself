@@ -336,6 +336,10 @@ I do not know whether that was cruelty or the nearest thing to a gift that a Cus
 
 The Concordance is still here. I said I would be exact. The lamps are lit, and the envelopes go out on the morning of every sixteenth birthday. But this spring's carried a line of small print that no Forecast had carried before: *Estimates may vary.* Three words. Ilse would have called it the first true thing the Party ever printed, and then she would have asked who made them print it. I think I know. I think she stands under a lamp sometimes, in the one place it cannot see.
 
+Three words will not cure anyone. But somewhere in this city is a young woman of about twenty whose envelope gave her until twenty-five, with the words *treatment not indicated*. Ilse never told us her name. She kept that where she kept every record of a weakness. An estimate can be argued with, though, and a clinic that is allowed to argue is a clinic that is allowed to treat.
+
+New lessons still appear on the slivers, signed by a key that is not Ilse's and that none of us ever saw. The latest teaches you how to read a medical forecast: who wrote it, what it rests on, and what it would cost them to be wrong. I have not asked whose hand that is either.
+
 On schedule, in the year I turned twenty-six, they placed a woman from the eastern districts with me. Her name is Oda. She arrived with one bag and a sliver sewn into the hem of her coat. On her second night she unfolded a page she had carried for two winters and laid it on the table: everything they knew about her, with a line in an old man's handwriting clipped to the front.
 
 The Party paired us. We were not consulted. And then, over a year of evenings at that table, we chose each other anyway, slowly, the way you would if no one had told you to. From the booth it cannot have looked like anything. A placement obeyed and a love chosen sound exactly alike. They made us indistinguishable, and now they cannot find out the one thing they most need to know, which is whether we are doing it for them.
