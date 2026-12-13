@@ -6,7 +6,12 @@ A surveillance state called the Concordance hands every citizen their whole life
 
 **Read it:** [the-eye-cannot-see-itself.md](the-eye-cannot-see-itself.md)
 
-**Watch it:** [film/](film/) holds the story as a visual novel that plays like a film, with every line over its own painted shot. Open `film/index.html` in a browser.
+**Watch it:** the story is also a visual novel that plays like a film, with every line over its own painted shot.
+
+- **From a copy of the repo:** download or clone it and open `film/index.html` in a browser. It is one self-contained file; nothing to install or build.
+- **From a link:** turn on GitHub Pages for this repo (Settings → Pages → Deploy from a branch → `main`, folder `/ (root)`). The film then plays at `https://pisspotpatsy.github.io/the-eye-cannot-see-itself/`. Pages on a private repo needs a paid GitHub plan, and the published page is public either way.
+
+How it is built is in [film/README.md](film/README.md).
 
 ## Chapters
 
