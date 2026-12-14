@@ -22,6 +22,8 @@ It also plays online at <https://pisspotpatsy.github.io/the-eye-cannot-see-itsel
 
 Nothing here is a stored image. Each shot is painted in the browser when its line comes up, from brush strokes and ink lines on a canvas, then given a slow camera move and live light.
 
+The paintings move. Figures are repainted several times a second, so they breathe, blink, talk when the line is theirs, and move from the pose they held in the last shot into the new one. Inserts act too: hands meet, a stamp lands, a word is struck out, the sun climbs and a shadow shortens. Thirty lines that carry the story get a longer hold, a slow push-in and a swell in the score.
+
 Nothing is a stored sound either. Each place has its own air (the kettle, the vault's fans and relays, wind on the platform), the Lattice hums wherever a green light is watching and stops at 9:04, and the tune sung on the platform returns in Tobin's kitchen theme and at the end.
 
 | File | What it holds |
@@ -32,6 +34,7 @@ Nothing is a stored sound either. Each place has its own air (the kettle, the va
 | `src/vig1.js` | Inserts: Forecasts, files, books, the envelope, the sliver, hands |
 | `src/vig2.js` | Plates: the Nietzsche and Watts passages drawn as engravings |
 | `src/script1.js` `script2.js` `script3.js` | The storyboard: one entry per line of the story, each naming its shot |
+| `src/anim.js` | Acting: pose blending, idle motion, talking, walking, and the flame painter |
 | `src/sound.js` | The sound: room tone for each location, scene effects, the Lattice hum, and a composed score, all synthesised in the browser |
 | `src/player.js` | The projector: transitions, camera drift, film grain, captions, controls |
 | `src/index.tmpl.html` | The page shell and styles |

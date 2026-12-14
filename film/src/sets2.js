@@ -76,7 +76,7 @@ SETS.school={cams:{w:[800,470,1],lintel:[800,268,2.2],eye:[800,150,4.2],child:[1
     room(P,[36,10,night?34:56],[32,8,night?22:40],806,{top:[36,10,night?24:48]});for(let j=0;j<8;j++)P.line(-100,100+j*96,1700,100+j*96,{a:.14,w:1.4,p:1});
     P.rect(560,318,480,490,[30,12,22],{bs:14,out:.6});door(P,600,350,196,456,[28,22,26]);door(P,804,350,196,456,[28,22,26],{open:o.open,inside:[36,30,14]});
     P.rect(380,226,840,84,[38,10,night?44:68],{bs:14,out:.7,dir:0});const s=o.rev?'WE ARE SEEN, THEREFORE YOU ARE.':'YOU ARE SEEN, THEREFORE YOU ARE.';
-    if(o.burn){P.text(s,800,282,34,{f:FONT.cut,al:'center',wt:700,c:[20,40,14],ls:3,a:.75});for(let i=0;i<22;i++){const x=420+i*36+P.J(10),h=40+P.R(80);P.blob([[x-16,300],[x-6,300-h*.5],[x,300-h],[x+8,300-h*.55],[x+16,300]],[28+P.R(20),90,56],{sm:1,bs:7,unlit:1,a:.85})}P.glow(800,250,420,[28,90,55],.5);P.addFx('embers',800,260,{w:400})}
+    if(o.burn){P.text(s,800,282,34,{f:FONT.cut,al:'center',wt:700,c:[20,40,14],ls:3,a:.75});P.act((P,t)=>flames(P,420,1180,300,22,40,120,t,31,{w:16}));P.glow(800,250,420,[28,90,55],.5);P.addFx('embers',800,260,{w:400})}
     else P.text(s,800,282,34,{f:FONT.cut,al:'center',wt:700,c:[30,20,16],ls:3,cut:1});
     P.ell(800,150,30,18,[36,8,30],{bs:6,out:.7});eyeLight(P,800,162,1.5);for(let i=0;i<3;i++)P.rect(520-i*30,806+i*26,560+i*60,26,[34,8,night?28:50-i*5],{bs:10,out:.4,dir:0});
     place('C1','C2','C3','Ad')},

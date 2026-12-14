@@ -60,6 +60,7 @@ const Snd=(function(){
     pour(){const t=now()+.3;burst(t,white,'bandpass',900,2.5,1.3,.035,fxb,1900,.15);burst(t,brown,'bandpass',420,2,1.3,.12,fxb,700,.15)},
     pen(){[0,.22,.5,.7,1.1].forEach(d=>burst(now()+.4+d,white,'highpass',3600,.7,rnd(.08,.16),.018))},
     steps(){[0,.52,1.04].forEach((d,i)=>{const t=now()+.3+d;burst(t,brown,'lowpass',260,.8,.12,.18);burst(t,pink,'bandpass',700,1.5,.05,.05);burst(t+.02,white,'bandpass',1400,2,.03,.02)})},
+    swell(){const t=now()+.5;[45,57,64].forEach((m,i)=>vox(t+i*.05,hz(m),2.6,.03,{osc:[['sawtooth',-7],['sawtooth',7]],lp:[500,1500,2.2],att:1.8,sus:1,rel:2.2}));I.mbox(t+1.9,76,.03);I.mbox(t+2.2,81,.02)},
     musicbox(){const t=now()+.6;[12,16,19,24,19,16,12,16].forEach((n,i)=>{const tt=t+i*.3;tone(tt,st(n)*1.006,1.1,.035,'sine',mus);tone(tt,st(n)*3,.3,.008,'sine',mus)})}
   };
   let vol=1.15,isOn=true;

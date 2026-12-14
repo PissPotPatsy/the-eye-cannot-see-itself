@@ -16,7 +16,7 @@ function makeTiles(){
   for(let i=0;i<1500;i++){const y=r()*512,x=r()*512,l=30+r()*190,v=r()<.5?255:0;g.strokeStyle='rgba('+v+','+v+','+v+','+(.03+r()*.09)+')';g.lineWidth=.6+r()*2.4;g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y+(r()-.5)*10);g.stroke();if(x+l>512){g.beginPath();g.moveTo(x-512,y);g.lineTo(x+l-512,y);g.stroke()}}
 }
 class Painter{
-  constructor(cv,seed){this.cv=cv;this.c=cv.getContext('2d');this.k=cv.width/W/OVER;this.r=RNG(seed);this.L=[];this.amb=1;this.sh=null;this.fx=[];this.c.lineCap='round';this.c.lineJoin='round';this.cam(W/2,H/2,1)}
+  constructor(cv,seed){this.cv=cv;this.c=cv.getContext('2d');this.k=cv.width/W/OVER;this.r=RNG(seed);this.L=[];this.amb=1;this.sh=null;this.fx=[];this.cast=[];this.actors=[];this.anim=false;this.c.lineCap='round';this.c.lineJoin='round';this.cam(W/2,H/2,1)}
   R(a,b){return b==null?this.r()*a:a+this.r()*(b-a)}
   J(v){return(this.r()-.5)*2*v}
   cam(cx,cy,z){this.cx=cx;this.cy=cy;this.z=z;const k=this.k*z;this.c.setTransform(k,0,0,k,this.cv.width/2-cx*k,this.cv.height/2-cy*k);this.u=1/Math.pow(z,.6);
@@ -24,7 +24,9 @@ class Painter{
   /* named camera or "x,y,z" */
   shot(cams,c){let v=cams[c]||cams.w||[800,450,1];if(typeof c==='string'&&/^-?\d/.test(c))v=c.split(',').map(Number);this.cam(v[0],v[1],v[2]||1);return v}
   px(x,y){const k=this.k*this.z;return[this.cv.width/2+(x-this.cx)*k,this.cv.height/2+(y-this.cy)*k,k]}
-  addFx(t,x,y,o){const p=this.px(x,y);this.fx.push(Object.assign({t,x:p[0],y:p[1],k:p[2]},o||{}))}
+  /* a moving part: in the film it is repainted every animation frame with the time since the shot began; in a still it is drawn in its final state */
+  act(fn){if(!this.anim){fn(this,1e3,1e3);return}this.actors.push({m:this.c.getTransform(),fn})}
+  addFx(t,x,y,o){if(this.noFx)return;const p=this.px(x,y);this.fx.push(Object.assign({t,x:p[0],y:p[1],k:p[2]},o||{}))}
   light(x,y,r,g,h,t){this.L.push({x,y,r,g,h,t:t==null?.5:t})}
   lit(x,y,c){let g=this.amb,h=c[0],s=c[1];
     for(let i=0;i<this.L.length;i++){const L=this.L[i],dx=x-L.x,dy=y-L.y,d2=(dx*dx+dy*dy)/(L.r*L.r);if(d2<1){const f=(1-d2)*(1-d2);g+=L.g*f;if(L.h!=null){const d=(((L.h-h)%360)+540)%360-180,w=f*L.t;if(Math.abs(d)>95)s*=1-w*.7;else{h+=d*w;s+=w*10}}}}
@@ -40,7 +42,7 @@ class Painter{
     if(x1<this.vx0||x0>this.vx1||y1<this.vy0||y0>this.vy1)return;
     const un=o.unlit,base=un?col:this.lit((x0+x1)/2,(y0+y1)/2,col);c.globalAlpha=o.a==null?1:o.a;this.path(pts,o.sm,o.wob,true);c.fillStyle=css(base);c.fill();
     if(!o.flat){c.save();c.clip();const ax0=Math.max(x0,this.vx0),ax1=Math.min(x1,this.vx1),ay0=Math.max(y0,this.vy0),ay1=Math.min(y1,this.vy1);
-      const bs=(o.bs||15)*this.u,n=clamp((ax1-ax0)*(ay1-ay0)/(bs*bs)*(o.n||1.15),5,o.max||460)|0,dir=o.dir==null?-.45:o.dir,sp=o.sp==null?.8:o.sp,va=o.v==null?5:o.v,hv=o.hv==null?5:o.hv,sa=o.sa||.82;
+      const bs=(o.bs||15)*this.u,n=clamp((ax1-ax0)*(ay1-ay0)/(bs*bs)*(o.n||1.15)*(this.dens||1),4,(o.max||460)*(this.dens||1))|0,dir=o.dir==null?-.45:o.dir,sp=o.sp==null?.8:o.sp,va=o.v==null?5:o.v,hv=o.hv==null?5:o.hv,sa=o.sa||.82;
       for(let i=0;i<n;i++){const x=this.R(ax0,ax1),y=this.R(ay0,ay1),cc=[col[0]+this.J(hv),col[1]+this.J(4),col[2]+this.J(va)];c.strokeStyle=css(un?cc:this.lit(x,y,cc),sa);c.lineWidth=bs*this.R(.45,1.15);
         const a=dir+this.J(sp),l=bs*this.R(.7,2.4),ex=Math.cos(a)*l,ey=Math.sin(a)*l;c.beginPath();c.moveTo(x-ex,y-ey);c.lineTo(x+ex,y+ey);c.stroke()}
       c.restore()}
@@ -68,10 +70,10 @@ class Painter{
     String(s).split('\n').forEach(par=>{let ln='';par.split(' ').forEach(w=>{const t=ln?ln+' '+w:w;if(c.measureText(t).width>maxW&&ln){out.push(ln);ln=w}else ln=t});out.push(ln)});
     out.forEach((l,i)=>this.text(l,x+(o.al==='center'?maxW/2:0),y+i*lh,size,Object.assign({},o,{rot:0})));return y+out.length*lh}
   finish(o){o=o||{};const c=this.c,cw=this.cv.width,ch=this.cv.height;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
-    if(o.grade){c.globalCompositeOperation='soft-light';c.fillStyle=css(o.grade,o.ga==null?.3:o.ga);c.fillRect(0,0,cw,ch)}
+    if(o.grade&&!o.bare){c.globalCompositeOperation='soft-light';c.fillStyle=css(o.grade,o.ga==null?.3:o.ga);c.fillRect(0,0,cw,ch)}
     c.globalCompositeOperation='overlay';c.globalAlpha=.34;c.fillStyle=c.createPattern(GRAIN,'repeat');c.fillRect(0,0,cw,ch);
     c.globalCompositeOperation='soft-light';c.globalAlpha=.6;c.fillStyle=c.createPattern(STREAK,'repeat');c.fillRect(0,0,cw,ch);
-    c.globalCompositeOperation='source-over';c.globalAlpha=1;const v=o.vig==null?.5:o.vig,g=c.createRadialGradient(cw/2,ch/2,ch*.42,cw/2,ch/2,ch*1.02);g.addColorStop(0,'rgba(3,6,8,0)');g.addColorStop(1,'rgba(3,6,8,'+v+')');c.fillStyle=g;c.fillRect(0,0,cw,ch)}
+    c.globalCompositeOperation='source-over';c.globalAlpha=1;if(o.bare)return;const v=o.vig==null?.5:o.vig,g=c.createRadialGradient(cw/2,ch/2,ch*.42,cw/2,ch/2,ch*1.02);g.addColorStop(0,'rgba(3,6,8,0)');g.addColorStop(1,'rgba(3,6,8,'+v+')');c.fillStyle=g;c.fillRect(0,0,cw,ch)}
 }
 /* the small green light of the Lattice: painted, and registered so the player can make it breathe */
 function eyeLight(P,x,y,s,on){s=s||1;P.ell(x,y,5*s,5*s,[150,10,12],{flat:1,unlit:1});if(on===0||on==='off')return;const a=on==null?1:on;P.ell(x,y,3.2*s,3.2*s,[142,80,62],{flat:1,unlit:1,a});P.glow(x,y,34*s,[140,85,52],.5*a);P.addFx('eye',x,y,{r:30*s,a})}
