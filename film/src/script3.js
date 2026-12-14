@@ -1,6 +1,6 @@
 const OFF='platform s=off ',SPEECH=['THERE WERE RIOTS.','THE FOURTH DISTRICT BURNED.','ONLY THE RETURN OF ATTENTION SAVED YOU.'],HB='open H=hale blind',EXE=['SUBJECT: LISTENER, 4TH DISTRICT','FORECAST: DEATH, YEAR 71','=','STATUS:'];
 C('VI','Eleven Minutes');
-N(`The Lattice went dark at 9:04 on a spring evening, and it stayed dark for eleven minutes.`,'city t=dusk web',{sfx:'off',more:['city t=dusk dark']});
+N(`The Lattice went dark at 9:04 on a spring evening, and it stayed dark for eleven minutes.`,'city t=dusk web',{more:['city t=dusk dark']});
 N(`We had told the city beforehand.`,'city t=dusk screens c=east');
 N(`Ilse's last broadcast was six words: *At nine, no one is watching.*`,'black scan',{lines:['At nine, no one is watching.'],z:64,f:'book'});
 N(`The Party called it a threat.`,'street A=cit4:stand Af=-1',{poster:'A THREAT|HAS BEEN|MADE'});
@@ -20,8 +20,8 @@ N(`I don't know why.`,OFF+'c=@N,3 N=me:stand:n');
 N(`She stood in her stockings on the cold concrete with her eyes shut.`,'feet',{more:[OFF+'c=@W,3 W=cit5:stand:shut shoes']});
 N(`A man began to cry and did not cover his face.`,OFF+'c=@C,3 C=cit8:bow:cry');
 N(`Two men, each placed with someone else, took each other's hands and did nothing more than that, as if the hands were the whole of the matter.`,OFF+'c=right H1=cit11:hands H2=cit14:hands crowd=8',{more:['clasp']});
-N(`Down the platform somebody started to sing, badly, a song with no approved recording.`,OFF+'c=@S,2.4 S=cit17:sing:laugh notes');
-N(`A few people who had no way of knowing it knew it.`,OFF+'c=crowd notes '+PL);
+N(`Down the platform somebody started to sing, badly, a song with no approved recording.`,OFF+'c=@S,2.4 S=cit17:sing:laugh notes',{song:'sing'});
+N(`A few people who had no way of knowing it knew it.`,OFF+'c=crowd notes '+PL,{song:'join'});
 N(`And some people simply stood.`,OFF+'c=450,560,1.9 crowd=16');
 N(`I have thought about them more than the rest.`,OFF+'c=@N,2.2 N=me:stand:n');
 N(`They did nothing, and nobody saw them do it.`,OFF+'c=lamps');
@@ -30,7 +30,7 @@ N(`Tobin would have said they had finally stopped gripping, and found the water 
 N(`The sentence we learned before our names was tested that night by experiment.`,'school night c=lintel',{mood:'dark'});
 N(`For eleven minutes nobody was seen.`,'city dark');
 N(`Everybody was.`,OFF+'clock=9:14 shoes '+PL);
-N(`At 9:15 the backups caught and the green lights came up.`,'platform clock=9:15 shoes '+PL,{sfx:'on'});
+N(`At 9:15 the backups caught and the green lights came up.`,'platform clock=9:15 shoes '+PL);
 N(`Everyone on the platform looked at the lamps, and then at each other.`,'platform c=lamps',{more:['platform c=crowd '+PL]});
 N(`The woman put her shoes back on.`,'feet on');
 N(`I watched her face while she did it, and I can tell you that there are things you cannot put back on.`,'platform c=@W,3.2 W=cit5:stand:half');
@@ -120,9 +120,9 @@ D('The Listener',`You can't read a person out. You can only watch what they sign
 N(`On the sixth day she tried Tobin's file instead.`,'paper bg=cold stack=7',{title:'CITIZEN FILE',lines:['ASHE, TOBIN.  UNIT 4-119','=','=','=','=','=']});
 N(`She read me his pulse on the night of the laugh.`,'paper bg=cold c=in',{title:'CITIZEN FILE',lines:['ASHE, TOBIN.  UNIT 4-119','02:11   PULSE 64, LEVEL','02:11   VOCAL EVENT: COUGH','='],hl:1});
 N(`She read me forty years of his purchases.`,'paper bg=cold c=mid stack=9',{title:'PURCHASES, 40 YEARS',lines:['TEA, 1','BREAD, 2','PENCILS, 3','TEA, 1','RATION PAPER, 1','TEA, 1','BREAD, 2','TEA, 1']});
-N(`Then she told me he had died two nights earlier in the cell down the corridor, of his heart, in the seventy-ninth year of a Forecast that had given him seventy-eight.`,'cell c=cot',{more:[['paper c=in',{lines:['ASHE, TOBIN','DEATH: YEAR 78'],stamp:'YEAR 79'}]]});
+N(`Then she told me he had died two nights earlier in the cell down the corridor, of his heart, in the seventy-ninth year of a Forecast that had given him seventy-eight.`,'cell c=cot',{more:[['paper c=in',{lines:['ASHE, TOBIN','DEATH: YEAR 78'],stamp:'YEAR 79'}]],sfx:'heart'});
 N(`I thought I would break then.`,'interro c=@N,3.2 N=me:slump:sad');
-N(`What happened instead is that I heard him.`,'kitchen c=@R,3 R=tobin:sit:laugh',{mood:'warm'});
+N(`What happened instead is that I heard him.`,'kitchen c=@R,3 R=tobin:sit:laugh',{mood:'warm',sfx:'laugh'});
 D('The Listener',`"You've watched me my whole life," I said. "Every hour.`,'interro c=@N,2.6 N=me:sit:n');
 D('The Listener',`You have my pulse on a graph.`,'booth c=scr scr=wave');
 D('The Listener',`And you've spent six days in this room asking me who I am and why I did it.`,'interro N=me:sit Hh=hale:sit cups cold file');
@@ -158,7 +158,7 @@ N(`I love Tobin's kettle, and Ilse's four lines, and Maro saying *forever* with 
 N(`I have not learned to love the corridor where they found him and Ansel Dore, and I have stopped pretending the first excuses the second.`,'hub after');
 N(`Perhaps the most a person can do is refuse to look away from the whole of it.`,'cell c=@N,4.4 N=me:sit:n');
 N(`News reaches even here.`,'cell c=door');
-N(`The guard who brings my bread tells me nothing, but he has started to hum, and it is the song from the platform.`,'cell open G=guard:give bread N=me:sit notes');
+N(`The guard who brings my bread tells me nothing, but he has started to hum, and it is the song from the platform.`,'cell open G=guard:give bread N=me:sit notes',{song:'hum'});
 N(`The Bureau has reissued the Forecasts on better paper.`,'paper c=corner water',{lines:FC});
 N(`People have stopped framing them.`,'frames empty');
 N(`In the fourth district someone chalks a sentence on the tram shelters faster than it can be washed off: *Notice what isn't in it.*`,'street shelter day c=shelter',{more:['street shelter wash day c=shelter G=guard:give Gx=560 Gf=-1','street shelter day c=shelter']});
@@ -198,14 +198,14 @@ D('Tobin',`*And they will never forgive me for it, because it is the one thing I
 N(`I opened my mouth to tell her.`,'cell c=@N,3.6 N=me:sit:half');
 N(`Then I saw her properly: a Custodian of the Bureau of Care, standing in a blind spot she had found for herself, wanting to know the joke.`,'cell c=door '+HB);
 N(`I couldn't help it.`,'cell c=@N,3.2 N=me:sit:smile');
-N(`I laughed.`,'cell c=@N,3.6 N=me:sit:laugh');
-N(`It went on for perhaps ten seconds.`,'cell c=two N=me:sit:laugh '+HB);
+N(`I laughed.`,'cell c=@N,3.6 N=me:sit:laugh',{sfx:'laugh'});
+N(`It went on for perhaps ten seconds.`,'cell c=two N=me:sit:laugh '+HB,{sfx:'laugh'});
 N(`She stood very still.`,'cell c=@H,2.4 open H=hale:stand:n blind');
 N(`And then, at the corner of her mouth, where no file will ever have it, I saw the beginning.`,'cell c=@H,9,-5,52 open H=hale:stand:half blind',{kb:'in'});
 
 C('IX','Again');
 N(`They did not shoot me, and in the end it was the Forecast that would not let them.`,'paper bg=cold c=in',{title:'ORDER OF EXECUTION',tz:34,lines:EXE,hl:1,stamp:'VOID'});
-N(`Mine gave me until seventy-one.`,'paper c=mid',{lines:FC,hl:4});
+N(`Mine gave me until seventy-one.`,'paper c=mid',{lines:FC,hl:4,sfx:'heart'});
 N(`It was printed on good paper, and the Party had staked forty years on its never being wrong.`,'street c=poster',{poster:'THE FORECAST|IS NEVER|WRONG'});
 N(`Tobin had already outlived his by a year.`,'kitchen c=@R,2.4 R=tobin:sit:smile',{mood:'warm'});
 N(`Maro's had promised him sixty-eight, and Ilse's seventy-four, and each of those envelopes was now a public error that someone at the Bureau had been made to explain.`,'paper c=in',{lines:['SUBJECT: MARO','DEATH: YEAR 68'],hl:1,stamp:'ERROR',more:[['paper c=in',{lines:['SUBJECT: VARGA, ILSE','DEATH: YEAR 74'],hl:1,stamp:'ERROR'}]]});
@@ -256,9 +256,9 @@ N(`One night this winter I woke at eleven minutes past two.`,'bedroom two sl=me 
 N(`Oda was asleep.`,'bedroom two sl=me awake sl2=oda c=870,560,3');
 N(`The green light was on.`,'bedroom c=lamp two sl=me sl2=oda');
 N(`Somewhere in a booth a Listener with a headset was holding a cursor over an empty field, waiting for me to be something that had a category.`,'booth S=youth headset c=me scr=empty',{more:['booth c=scr scr=empty']});
-N(`And I saw it, the whole of it, the ten thousand eyes and the nobody they were looking for, and I laughed.`,'eye m=ring who=none lat n=50',{more:['bedroom two sl2=oda U=me:sit:laugh c=bed']});
-N(`It went on for perhaps ten seconds.`,'booth c=scr scr=wave');
-N(`Then I got up and put the kettle on.`,'kitchen c=counter K=me:kettle:half steam',{sfx:'kettle',mood:'warm'});
+N(`And I saw it, the whole of it, the ten thousand eyes and the nobody they were looking for, and I laughed.`,'eye m=ring who=none lat n=50',{more:['bedroom two sl2=oda U=me:sit:laugh c=bed'],sfx:'laugh'});
+N(`It went on for perhaps ten seconds.`,'booth c=scr scr=wave',{sfx:'laughwire'});
+N(`Then I got up and put the kettle on.`,'kitchen clock=2:11 c=counter K=me:kettle:half steam',{sfx:'kettle',mood:'warm'});
 N(`That was three weeks ago.`,'kitchen R=me:sit cups chairs');
 N(`Tonight there was a knock at the door.`,'kitchen c=door knock R=me:sit',{sfx:'knock'});
 N(`A young man, off shift, pale, holding a biscuit tin in both hands.`,'kitchen open D=youth:hold:sad:tin c=door');
@@ -266,7 +266,7 @@ N(`I looked at him, and then at the tin.`,'kitchen open D=youth:hold:n:tin c=250
 N(`*Again*, I thought.`,'kitchen open c=@M,3 M=me:stand:half Mf=-1');
 N(`Every pain and every joy, Ansel Dore and the platform and the kettle, all of it, in the same series and sequence.`,'demon m=glass',{more:['photo c=man',OFF+PL,'kitchen c=kettle steam']});
 N(`And for the first time I did not have to check whether I meant it.`,'demon m=god who=me');
-D('The Listener',`"You're the one who listens," I said.`,'kitchen open D=youth:hold:n:tin M=me:stand:smile Mf=-1 c=320,430,1.9');
+D('The Listener',`"You're the one who listens," I said.`,'kitchen open D=youth:hold:n:tin M=me:stand:smile Mf=-1 c=320,430,1.9',{song:'end'});
 D('The Listener',`"Come in.`,'kitchen open D=youth:hold:half:tin M=me:stand:smile Mf=-1 steam');
 D('The Listener',`I wondered when you'd want to know what was funny."`,'kitchen open c=@M,3.2 M=me:stand:laugh Mf=-1',{kb:'in'});
 BEATS.push({k:'card',ch:9,t:'',s:'card',x:{lines:['#THE EYE CANNOT SEE ITSELF','','~You are seen, therefore you are.','','#WE ARE SEEN, THEREFORE YOU ARE.'],y:330,z:34,off:1}});
